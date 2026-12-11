@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Recruitment | UKM Nexus Lab</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Header & Navigasi -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="brand">NEXUS<span>LAB</span></a>
+            <nav class="nav-links" aria-label="Navigasi Utama">
+                <a href="#tentang">Profil & Tujuan</a>
+                <a href="#kegiatan">Kegiatan</a>
+                <a href="#daftar" class="btn-nav">Daftar Anggota</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section (Split Layout) -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <span class="badge">OPEN RECRUITMENT BATCH 2026</span>
+                    <h1>Bangun Inovasi Digital Bersama Komunitas Riset Kampus.</h1>
+                    <p>
+                        Wadah kolaborasi mahasiswa lintas program studi untuk mengembangkan
+                        perangkat lunak, riset teknologi terapan, dan kompetisi IT tingkat nasional.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#daftar" class="btn-primary">Isi Formulir Pendaftaran</a>
+                        <a href="#kegiatan" class="btn-secondary">Lihat Program Kerja</a>
+                    </div>
+                </div>
+
+                <aside class="hero-stats" aria-label="Statistik Organisasi">
+                    <div class="stat-card">
+                        <h3>4 Divisi</h3>
+                        <p>Web Dev, UI/UX, Data Science, & IoT</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>18+ Proyek</h3>
+                        <p>Aplikasi kampus & riset open-source</p>
+                    </div>
+                    <div class="stat-card highlight">
+                        <h3 id="totalPendaftarStat">0</h3>
+                        <p>Calon Anggota Terdaftar Online</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Profil & Tujuan (Bento Grid) -->
+        <section id="tentang" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Profil & Tujuan Organisasi</h2>
+                    <p>Mengenal lebih dekat visi pengembangan talenta digital di lingkungan kampus.</p>
+                </div>
+
+                <div class="bento-grid">
+                    <article class="bento-box">
+                        <h3>Profil UKM Nexus Lab</h3>
+                        <p>
+                            UKM Nexus Lab merupakan unit kegiatan mahasiswa yang berfokus pada
+                            eksplorasi teknologi informasi, rekayasa perangkat lunak, dan literasi
+                            riset digital. Didirikan untuk menjembatani teori perkuliahan dengan
+                            praktik industri secara kolaboratif.
+                        </p>
+                    </article>
+
+                    <article class="bento-box">
+                        <h3>Tujuan Organisasi</h3>
+                        <ul class="goal-list">
+                            <li>Meningkatkan kompetensi teknis mahasiswa melalui mentoring rutin.</li>
+                            <li>Menciptakan tim delegasi kompetisi teknologi & karya tulis ilmiah.</li>
+                            <li>Membangun budaya dokumentasi dan pengelolaan proyek berbasis tim.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Informasi Kegiatan -->
+        <section id="kegiatan" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Informasi Kegiatan Utama</h2>
+                    <p>Agenda pembinaan dan aktivitas rutin bagi seluruh anggota aktif.</p>
+                </div>
+
+                <div class="activity-grid">
+                    <article class="activity-card">
+                        <span class="tag">Mingguan</span>
+                        <h3>Tech Study Club</h3>
+                        <p>Kelas praktikum terstruktur membahas pengembangan web modern, Git, dan dasar analisis data.
+                        </p>
+                    </article>
+
+                    <article class="activity-card">
+                        <span class="tag">Bulanan</span>
+                        <h3>Internal Mini Hackathon</h3>
+                        <p>Tantangan membangun prototipe solusi digital dalam 48 jam secara berkelompok.</p>
+                    </article>
+
+                    <article class="activity-card">
+                        <span class="tag">Tahunan</span>
+                        <h3>Nexus Tech Showcase</h3>
+                        <p>Pameran karya aplikasi mahasiswa dan seminar teknologi bersama praktisi industri.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulir Pendaftaran & Live Preview -->
+        <section id="daftar" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Formulir Pendaftaran Anggota Baru</h2>
+                    <p>Lengkapi data di bawah ini dengan benar untuk mendapatkan nomor registrasi seleksi.</p>
+                </div>
+
+                <!-- Notifikasi Sukses -->
+                <div id="alertSuccess" class="alert-box hidden" role="status" aria-live="polite">
+                    <div>
+                        <strong>Pendaftaran Berhasil!</strong>
+                        <p id="alertMessage">Data Anda telah tersimpan dalam sistem panitia.</p>
+                    </div>
+                    <button type="button" id="closeAlert" aria-label="Tutup notifikasi">&times;</button>
+                </div>
+
+                <div class="register-grid">
+                    <!-- Kolom Kiri: Form -->
+                    <form id="formPendaftaran" class="form-card" novalidate>
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap <span class="req">*</span></label>
+                            <input type="text" id="nama" name="nama" placeholder="Contoh: Raka Pratama" />
+                            <small class="error-msg" id="errNama"></small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nim">Nomor Induk Mahasiswa (NIM) <span class="req">*</span></label>
+                                <input type="text" id="nim" name="nim" placeholder="Contoh: 241011400123" />
+                                <small class="error-msg" id="errNim"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="prodi">Program Studi <span class="req">*</span></label>
+                                <select id="prodi" name="prodi">
+                                    <option value="">-- Pilih Program Studi --</option>
+                                    <option value="Sistem Informasi">Sistem Informasi</option>
+                                    <option value="Teknik Informatika">Teknik Informatika</option>
+                                    <option value="Manajemen">Manajemen</option>
+                                    <option value="Akuntansi">Akuntansi</option>
+                                    <option value="Ilmu Komunikasi">Ilmu Komunikasi</option>
+                                </select>
+                                <small class="error-msg" id="errProdi"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Alamat Email Aktif <span class="req">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="nama@mahasiswa.ac.id" />
+                            <small class="error-msg" id="errEmail"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="alasan">Alasan Bergabung <span class="req">*</span></label>
+                            <textarea id="alasan" name="alasan" rows="4"
+                                placeholder="Tuliskan minat, keahlian, atau motivasi Anda bergabung..."></textarea>
+                            <small class="error-msg" id="errAlasan"></small>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Kirim Pendaftaran Sekarang</button>
+                    </form>
+
+                    <!-- Kolom Kanan: Live Preview Kartu & Rekap Panitia -->
+                    <aside class="preview-panel">
+                        <div class="id-card-preview">
+                            <div class="id-header">
+                                <span>KARTU CALON ANGGOTA</span>
+                                <span>2026</span>
+                            </div>
+                            <div class="id-body">
+                                <h4 id="prevNama">Nama Lengkap Anda</h4>
+                                <p id="prevNim">NIM: -</p>
+                                <span class="id-badge" id="prevProdi">Program Studi</span>
+                                <p class="id-email" id="prevEmail">email@domain.com</p>
+                            </div>
+                        </div>
+
+                        <div class="rekap-box">
+                            <div class="rekap-header">
+                                <h3>Data Pendaftar Masuk</h3>
+                                <button type="button" id="btnExportCsv" class="btn-export">Unduh CSV</button>
+                            </div>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Nama</th>
+                                            <th>NIM</th>
+                                            <th>Prodi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabelPendaftar">
+                                        <tr>
+                                            <td colspan="3" class="empty-row">Belum ada data pendaftar.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 UKM Riset & Inovasi Teknologi (Nexus Lab). Sistem Pendaftaran Anggota.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
